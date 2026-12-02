@@ -1,4 +1,5 @@
 import { Instagram, MessageCircle } from "lucide-react";
+import logo from "../assets/logoFooter.svg";
 
 const Footer = () => (
   <footer className="bg-footer text-footer-foreground">
@@ -7,14 +8,19 @@ const Footer = () => (
     <div className="container mx-auto px-4 py-10">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
         {/* Brand */}
-        <div>
-          <a href="#inicio" className="block w-fit group">
-            <span className="font-heading text-2xl font-extrabold text-footer-foreground group-hover:text-secondary mb-1 block transition-colors">TONIO MINIMARKET</span>
-            <p className="font-body text-sm text-footer-foreground/60 group-hover:text-secondary transition-colors mb-4">
+        <div className="w-fit">
+          <a href="#inicio" className="block w-fit group" aria-label="Tonio MiniMarket - Inicio">
+            <img
+              src={logo}
+              alt="Tonio MiniMarket - Siempre cerca tuyo"
+              className="h-20 w-auto rounded-md transition-transform duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+            <p className="font-body text-sm text-footer-foreground/60 group-hover:text-secondary transition-colors mt-3 text-center">
               Almacén & Pollería
             </p>
           </a>
-          <div className="flex items-center gap-3 mt-4">
+            <div className="flex items-center justify-center gap-3 mt-4">
             <a
               href="https://www.instagram.com/tonio.minimarket/"
               target="_blank"
@@ -88,10 +94,20 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="border-t border-footer-foreground/10 mt-8 pt-6 text-center">
-        <p className="font-body text-xs text-footer-foreground/60">
-         © 2026 TonioMiniMarket · Todos los derechos reservados
-        </p> 
+      {/* Bottom bar */}
+      <div className="border-t border-footer-foreground/10 mt-8 pt-6 flex flex-col md:flex-row items-center justify-between gap-2 md:pr-24">
+        <p className="font-body text-xs text-footer-foreground/60 text-center md:text-left">
+          © {new Date().getFullYear()} Tonio MiniMarket · Todos los derechos reservados
+        </p>
+        <p className="font-body text-xs text-footer-foreground/60 text-center">
+          Diseño y desarrollo web:{" "}
+          <a
+            href="https://mafetech.net/?utm_source=toniominimarket&utm_medium=referral&utm_campaign=footer-credit"
+            target="_blank"
+            rel="noopener"
+            className="font-bold text-[hsl(122_45%_55%)] hover:underline underline-offset-4"
+          >MafeTech</a>
+        </p>
       </div>
     </div>
   </footer>
